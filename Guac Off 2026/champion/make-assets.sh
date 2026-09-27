@@ -1,7 +1,7 @@
 #!/bin/bash
 # Regenerates assets/ + photos.js from the original party photos (run from anywhere).
-#   assets/small/  ~360px long edge — the prints scattered on the table
-#   assets/large/  ~720px long edge — tap-to-look-closer
+#   assets/small/  ~420px long edge — the prints scattered on the table
+#   assets/large/  ~1400px long edge — tap-to-look-closer (sharp on a 3x phone)
 #   assets/hero.jpg — winners.JPG (Chaat-GPT), the one the fountain shoots out first
 # The "DSCF00xx 2.JPG" originals are NOT iCloud dupes — they're distinct photos (camera
 # counter reuse), kept as DSCF00xxb. DSCF0028.JPG is byte-identical to winners.JPG → hero only.
@@ -9,13 +9,13 @@ set -euo pipefail
 SRC="${1:-$HOME/Library/Mobile Documents/com~apple~CloudDocs/Guac Off/Guac Off 2026 Photos}"
 cd "$(dirname "$0")"
 rm -rf assets/small assets/large && mkdir -p assets/small assets/large
-sips -Z 1400 -s formatOptions 80 "$SRC/winners.JPG" --out assets/hero.jpg >/dev/null
+sips -Z 1400 -s formatOptions 86 "$SRC/winners.JPG" --out assets/hero.jpg >/dev/null
 out=()
 for f in "$SRC"/DSCF*.JPG; do
   name=$(basename "$f" .JPG | sed 's/ 2$/b/')
   [ "$name" = "DSCF0028" ] && continue
-  sips -Z 360 -s formatOptions 70 "$f" --out "assets/small/$name.jpg" >/dev/null
-  sips -Z 720 -s formatOptions 66 "$f" --out "assets/large/$name.jpg" >/dev/null
+  sips -Z 420 -s formatOptions 78 "$f" --out "assets/small/$name.jpg" >/dev/null
+  sips -Z 1400 -s formatOptions 80 "$f" --out "assets/large/$name.jpg" >/dev/null
   # EXIF 6/8 (upper-right / lower-left) = shot vertical -> displays portrait
   if file "$f" | grep -qE 'orientation=(upper-right|lower-left)'; then o=p; else o=l; fi
   out+=("  [\"$name\", \"$o\"],")

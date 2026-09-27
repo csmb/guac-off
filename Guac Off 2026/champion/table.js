@@ -195,12 +195,19 @@ window.ChampTable = (function () {
     const tween = (from, to) => e => ({ x: lerp(from.x, to.x, e), y: lerp(from.y, to.y, e), r: lerp(from.r, to.r, e), s: lerp(from.s, to.s, e) });
 
     // ----- tap to look closer -----
+    // The print is re-laid-out at the big size (not magnified with a transform scale, which some
+    // browsers — iOS Safari — rasterize from the small version, so it looks blurry).
     function inspectScale(b) { return Math.min((W * 0.9) / b.w, (H * 0.86) / b.h); }
+    function relayout(b, k) {   // multiply the print's layout width by k (land prints are 1.25× --print-w)
+      const printW = b.w / (b.el.classList.contains('land') ? 1.25 : 1);
+      b.el.style.setProperty('--print-w', (printW * k).toFixed(1) + 'px');
+      b.w = b.el.offsetWidth; b.h = b.el.offsetHeight;
+    }
     function inspect(b) {
       if (inspecting) return;
       inspecting = b;
       b.r = M.normDeg(b.r);
-      b.prev = { x: b.x, y: b.y, r: b.r, s: b.s, z: b.el.style.zIndex };
+      b.prev = { x: b.x, y: b.y, r: b.r, s: b.s, w: b.w, z: b.el.style.zIndex, pw: b.el.style.getPropertyValue('--print-w') };
       b.vx = b.vy = b.vr = 0;
       backdrop.classList.add('on');
       b.el.style.zIndex = 99001; b.el.classList.add('inspecting');
@@ -210,7 +217,11 @@ window.ChampTable = (function () {
         hi.onload = () => { if (inspecting === b) img.src = p.large; };
         hi.src = p.large;
       }
-      fly(b, { dur: 460, hide: false, path: tween(b.prev, { x: W / 2, y: H / 2, r: 0, s: inspectScale(b) }), onLand: () => { b.state = 'inspect'; } });
+      relayout(b, inspectScale(b));
+      const s0 = b.prev.s * b.prev.w / b.w;   // same on-screen size as before, now at the big layout
+      b.s = s0; render(b);
+      fly(b, { dur: 460, hide: false, path: tween({ x: b.prev.x, y: b.prev.y, r: b.prev.r, s: s0 }, { x: W / 2, y: H / 2, r: 0, s: 1 }),
+        onLand: () => { b.state = 'inspect'; } });
       b.state = 'inspect';
     }
     function uninspect(instant) {
@@ -219,9 +230,15 @@ window.ChampTable = (function () {
       inspecting = null;
       backdrop.classList.remove('on');
       const to = b.prev;
-      const finish = () => { b.el.style.zIndex = to.z; b.el.classList.remove('inspecting'); b.state = 'rest'; };
-      if (instant) { b.fly = null; Object.assign(b, { x: to.x, y: to.y, r: to.r, s: to.s }); finish(); render(b); return; }
-      fly(b, { dur: 380, hide: false, path: tween({ x: b.x, y: b.y, r: b.r, s: b.s }, to), onLand: finish });
+      const finish = () => {
+        if (to.pw) b.el.style.setProperty('--print-w', to.pw); else b.el.style.removeProperty('--print-w');
+        b.w = b.el.offsetWidth; b.h = b.el.offsetHeight;
+        Object.assign(b, { x: to.x, y: to.y, r: to.r, s: to.s });
+        b.el.style.zIndex = to.z; b.el.classList.remove('inspecting'); b.state = 'rest';
+        render(b);
+      };
+      if (instant) { b.fly = null; finish(); return; }
+      fly(b, { dur: 380, hide: false, path: tween({ x: b.x, y: b.y, r: b.r, s: b.s }, { x: to.x, y: to.y, r: to.r, s: to.s * to.w / b.w }), onLand: finish });
     }
 
     // ----- resize: keep the layout proportional; re-center an open look-closer -----
@@ -232,7 +249,10 @@ window.ChampTable = (function () {
         const oW = W, oH = H; W = nW; H = nH;
         bodies.forEach(b => {
           b.w = b.el.offsetWidth; b.h = b.el.offsetHeight;
-          if (b === inspecting) { b.fly = null; b.x = W / 2; b.y = H / 2; b.s = inspectScale(b); }
+          if (b === inspecting) {
+            b.fly = null; relayout(b, inspectScale(b)); b.x = W / 2; b.y = H / 2; b.s = 1;
+            b.prev.x *= W / oW; b.prev.y *= H / oH;   // where it goes back to, in the new layout
+          }
           else if (!b.fly) {
             const B = bounds(b);
             b.x = M.clamp(b.x * W / oW, B.x0, B.x1); b.y = M.clamp(b.y * H / oH, B.y0, B.y1);

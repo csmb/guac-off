@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Source for the link-preview image (og:image = assets/share.jpg, 1200×630).
+     Regenerate: render this page at exactly 1200×630 (e.g. headless Chrome screenshot)
+     and save it as assets/share.jpg. The champion print is centered so square crops
+     (Slack/WhatsApp thumbnails) still show the winners. -->
+<title>share card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #000; }
+  .card {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    background: radial-gradient(460px 320px at 50% 54%, rgba(255,85,0,.38), transparent 72%), #000;
+  }
+  /* the table: a few party prints scattered at the edges, dimmed so the champion pops */
+  .p { position: absolute; width: 164px; padding: 10px 10px 34px; background: #fbfaf5; border-radius: 3px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.65); filter: brightness(.55) saturate(.9); }
+  .p img, .hero img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .hero {
+    position: absolute; left: 50%; top: calc(50% + 6px); width: 374px; padding: 19px 19px 82px;
+    transform: translate(-50%, -50%) rotate(-3deg); background: #fbfaf5; border-radius: 4px;
+    box-shadow: 0 0 0 3px #ff5500, 0 0 80px rgba(255,85,0,.6), 0 30px 70px rgba(0,0,0,.85);
+  }
+  .cap { position: absolute; left: 0; right: 0; bottom: 0; height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .cap b { font: normal 25px/1 'Press Start 2P', monospace; color: #ff5500; letter-spacing: 2px; }
+  .cap i { font: normal 34px/.8 'VT323', monospace; color: #333; }
+  .badge { position: absolute; top: -16px; right: -30px; width: 84px; height: 84px; border-radius: 50%; background: #ff5500;
+    display: grid; place-items: center; font-size: 42px; box-shadow: 0 0 0 5px #000, 0 8px 20px rgba(0,0,0,.6); transform: rotate(12deg); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="p" style="left:24px;top:28px;transform:rotate(-11deg)"><img src="assets/small/DSCF0044b.jpg" alt=""></div>
+    <div class="p" style="left:196px;top:-40px;transform:rotate(8deg)"><img src="assets/small/DSCF0053.jpg" alt=""></div>
+    <div class="p" style="left:222px;top:250px;transform:rotate(-6deg)"><img src="assets/small/DSCF0065.jpg" alt=""></div>
+    <div class="p" style="left:14px;top:330px;transform:rotate(7deg)"><img src="assets/small/DSCF0070.jpg" alt=""></div>
+    <div class="p" style="left:170px;top:470px;transform:rotate(12deg)"><img src="assets/small/DSCF0079.jpg" alt=""></div>
+    <div class="p" style="left:1026px;top:24px;transform:rotate(10deg)"><img src="assets/small/DSCF0012.jpg" alt=""></div>
+    <div class="p" style="left:848px;top:-46px;transform:rotate(-7deg)"><img src="assets/small/DSCF0040.jpg" alt=""></div>
+    <div class="p" style="left:828px;top:255px;transform:rotate(6deg)"><img src="assets/small/DSCF0058.jpg" alt=""></div>
+    <div class="p" style="left:1036px;top:334px;transform:rotate(-9deg)"><img src="assets/small/DSCF0073.jpg" alt=""></div>
+    <div class="p" style="left:880px;top:480px;transform:rotate(-12deg)"><img src="assets/small/DSCF0082.jpg" alt=""></div>
+    <div class="hero">
+      <img src="assets/hero.jpg" alt="Chaat-GPT, the Guac Off 2026 Guacamole Champions">
+      <div class="cap"><b>CHAMPION</b><i>Chaat-GPT</i></div>
+      <div class="badge">🏆</div>
+    </div>
+  </div>
+</body>
+</html>
