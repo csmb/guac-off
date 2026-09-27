@@ -3,194 +3,78 @@
 <head>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥑</text></svg>">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SF GUAC OFF 2026</title>
-  <link rel="stylesheet" href="waterfall/index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SF GUAC OFF 2026 · Chaat-GPT is your Guacamole Champion</title>
+  <meta name="description" content="Chaat-GPT is your Guacamole Champion — the 15th Annual SF Guac Off, Sept 12, 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="champion/index.css">
+  <noscript><style>.doc, .ticker { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
-  <!-- top: the live waterfall, fixed -->
-  <div class="wf-stage">
-    <div class="frame">
+  <!-- top: the live fountain -->
+  <div class="stage">
+    <div class="frame" id="frame">
       <img class="plate" src="waterfall/assets/fountain.png" alt="Vaillancourt Fountain">
       <canvas id="water"></canvas>
     </div>
   </div>
 
-  <!-- bottom: party details that flood into view -->
-  <section class="wf-details" id="wf-details">
-    <div class="wf-doc">
-      <h2 class="info-intro">The 15th Annual Guac Off</h2>
-      <p class="info-subtitle">Eat Guacamole with your friends and neighbors</p>
-
-      <dl class="info-essentials">
-        <dt>WHEN</dt>  <dd>Sept 12, 2026 · 1pm 'til the last chip is consumed</dd>
-        <dt>WHERE</dt> <dd>IYKYK</dd>
-        <dt>BRING</dt> <dd>Your finest guacamole, chef! We'll provide the chips, the prizes, and the coveted Guacamole Glory Trophy!</dd>
-        <dt>WIN</dt>   <dd>The Guacamole Glory Trophy and bragging rights!</dd>
-        <dt>JUDGING</dt> <dd>Vote with your eyes, your heart, and of course, your taste buds</dd>
-        <dt>RULES</dt> <dd>No double dipping</dd>
-      </dl>
-
-      <section class="info-schedule">
-        <h3>THE AFTERNOON</h3>
-        <ol>
-          <li><span class="time">1:00 – 4:00</span><span class="what">Eat, Vote, Enjoy</span></li>
-          <li><span class="time">4:00 – 4:30</span><span class="what">Voting Concludes</span></li>
-          <li><span class="time">4:30 – 5:00</span><span class="what">Winners announced</span></li>
-        </ol>
-      </section>
-
-      <section class="info-awards">
-        <h3>WIN AWARDS</h3>
-        <ul class="chips">
-          <li>🏆 BEST GUACAMOLE 🏆</li>
-          <li>🍽 BEST PRESENTATION 🍽</li>
-          <li>🎙 BEST NAME 🎙</li>
-          <li>🥑 MOST AVOCADOS 🥑</li>
-          <li>👨‍🎤 MOST CREATIVE 👨‍🎤</li>
-          <li>🔥 SPICIEST GUACAMOLE 🔥</li>
-          <li>🙌 BEST YOUNG CHEF 🙌</li>
-          <li>🏋️‍♀️ HEAVIEST BOWL 🏋️‍♀️</li>
-        </ul>
-      </section>
-
-      <section class="info-sponsors">
-        <h3>SPONSORS</h3>
-        <ul class="sponsor-list">
-          <li>
-            <a href="https://www.nopalitosf.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">NOPALITO</span>
-              <span class="sponsor-note">The best damn chips in SF</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.emporiumarcadebar.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">EMPORIUM</span>
-              <span class="sponsor-note">Tokens for voting</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.enterprisebeer.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">ENTERPRISE BREWING</span>
-              <span class="sponsor-note">The finest beer in all SF</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://vicwong.bandcamp.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">VIC WONG</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://standarddeviantbrewing.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">STANDARD DEVIANT</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://sfneon.org/" target="_blank" rel="noopener">
-              <span class="sponsor-name">SF NEON</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.missionbowlingclub.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">MISSION BOWLING CLUB</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.scenicroutessf.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">SCENIC ROUTES</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://fleetwoodsf.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">FLEET WOOD</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.thatsouttasight.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">OUTTA SIGHT</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.sandysmuffs.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">SANDYS</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://slowstreetcoffee.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">SLOW STREET COFFEE</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://eastbaymakersclub.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">EAST BAY MAKERS CLUB</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.peakdesign.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">PEAK DESIGN</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.augusthallsf.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">AUGUST HALL</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.precitasocial.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">PRECITA SOCIAL</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://casementsbar.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">CASEMENTS</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://thebirdcagesf.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">THE BIRDCAGE</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://clubfugazisf.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">CLUB FUGAZI</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.noecafe.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">NOE CAFE</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.amosgoldbaum.com/" target="_blank" rel="noopener">
-              <span class="sponsor-name">AMOS GOLDBAUM</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.instagram.com/motleygoods/" target="_blank" rel="noopener">
-              <span class="sponsor-name">MOTLEY GOODS</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.instagram.com/mel_dang/" target="_blank" rel="noopener">
-              <span class="sponsor-name">MEL CHANG</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <footer id="info-footer">No double dipping · <a class="footer-years" href="years/index.html">Since 2012</a><br><a class="footer-email" href="mailto:missionguacparty@gmail.com">missionguacparty@gmail.com</a></footer>
-    </div>
-
-    <canvas id="pool" aria-hidden="true"></canvas>
-    <button id="tilt-enable" class="tilt-enable" type="button">💦 tap me to tilt</button>
-    <button id="scroll-down" class="wf-scroll-btn" type="button" aria-label="Scroll down for details"></button>
+  <!-- the champion announcement (replaces WHEN / WHERE / BRING …) -->
+  <section class="doc" id="doc">
+    <p class="kicker">THE 15TH ANNUAL GUAC OFF · SEPT 12, 2026</p>
+    <h1 class="headline"><em>Chaat-GPT</em> is your Guacamole Champion</h1>
+    <dl class="facts">
+      <dt>SERVING</dt> <dd>Guacamole PaniPuri Things</dd>
+      <dt>WON</dt>     <dd>The Guacamole Glory Trophy and bragging rights</dd>
+      <dt>WHEN</dt>    <dd>Sept 12, 2026 · the 15th annual Guac Off</dd>
+      <dt>RULES</dt>   <dd>Still no double dipping</dd>
+    </dl>
+    <p class="foot"><a href="years/index.html">Since 2012</a> · <a class="mail" href="mailto:missionguacparty@gmail.com">missionguacparty@gmail.com</a></p>
   </section>
+
+  <!-- sponsor thank-you ticker -->
+  <div class="ticker" id="ticker">
+    <ul class="ticker-run" id="ticker-run" aria-label="Thank you, sponsors">
+      <li class="thanks">THANK YOU SPONSORS</li>
+      <li><a href="https://www.nopalitosf.com/" target="_blank" rel="noopener">NOPALITO</a></li>
+      <li><a href="https://www.emporiumarcadebar.com/" target="_blank" rel="noopener">EMPORIUM</a></li>
+      <li><a href="https://www.enterprisebeer.com/" target="_blank" rel="noopener">ENTERPRISE BREWING</a></li>
+      <li><a href="https://vicwong.bandcamp.com/" target="_blank" rel="noopener">VIC WONG</a></li>
+      <li><a href="https://standarddeviantbrewing.com/" target="_blank" rel="noopener">STANDARD DEVIANT</a></li>
+      <li><a href="https://sfneon.org/" target="_blank" rel="noopener">SF NEON</a></li>
+      <li><a href="https://www.missionbowlingclub.com/" target="_blank" rel="noopener">MISSION BOWLING CLUB</a></li>
+      <li><a href="https://www.scenicroutessf.com/" target="_blank" rel="noopener">SCENIC ROUTES</a></li>
+      <li><a href="https://fleetwoodsf.com/" target="_blank" rel="noopener">FLEET WOOD</a></li>
+      <li><a href="https://www.thatsouttasight.com/" target="_blank" rel="noopener">OUTTA SIGHT</a></li>
+      <li><a href="https://www.sandysmuffs.com/" target="_blank" rel="noopener">SANDYS</a></li>
+      <li><a href="https://slowstreetcoffee.com/" target="_blank" rel="noopener">SLOW STREET COFFEE</a></li>
+      <li><a href="https://eastbaymakersclub.com/" target="_blank" rel="noopener">EAST BAY MAKERS CLUB</a></li>
+      <li><a href="https://www.peakdesign.com/" target="_blank" rel="noopener">PEAK DESIGN</a></li>
+      <li><a href="https://www.augusthallsf.com/" target="_blank" rel="noopener">AUGUST HALL</a></li>
+      <li><a href="https://www.precitasocial.com/" target="_blank" rel="noopener">PRECITA SOCIAL</a></li>
+      <li><a href="https://casementsbar.com/" target="_blank" rel="noopener">CASEMENTS</a></li>
+      <li><a href="https://thebirdcagesf.com/" target="_blank" rel="noopener">THE BIRDCAGE</a></li>
+      <li><a href="https://clubfugazisf.com/" target="_blank" rel="noopener">CLUB FUGAZI</a></li>
+      <li><a href="https://www.noecafe.com/" target="_blank" rel="noopener">NOE CAFE</a></li>
+      <li><a href="https://www.amosgoldbaum.com/" target="_blank" rel="noopener">AMOS GOLDBAUM</a></li>
+      <li><a href="https://www.instagram.com/motleygoods/" target="_blank" rel="noopener">MOTLEY GOODS</a></li>
+      <li><a href="https://www.instagram.com/mel_dang/" target="_blank" rel="noopener">MEL CHANG</a></li>
+    </ul>
+  </div>
+
+  <!-- where the champion lands (positioned by CSS per breakpoint), and the photo table -->
+  <div class="hero-spot" id="hero-spot" aria-hidden="true"></div>
+  <div class="table" id="table"></div>
+  <button class="replay" id="replay" type="button"><span class="ico" aria-hidden="true">↻</span> REPLAY</button>
 
   <script src="waterfall/helpers.js"></script>
   <script src="waterfall/spouts.js"></script>
   <script src="waterfall/engine.js"></script>
-  <script src="waterfall/flood.js"></script>
-  <script src="waterfall/pool.js"></script>
-  <script src="waterfall/index.js"></script>
+  <script src="champion/helpers.js"></script>
+  <script src="champion/photos.js"></script>
+  <script src="champion/table.js"></script>
+  <script src="champion/index.js"></script>
 </body>
 </html>
