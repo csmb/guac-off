@@ -10,11 +10,14 @@ Static site, no build. Serve the active site, then drive the page in headless Ch
 ## Serve
 
 ```bash
-cd "Guac Off 2026" && python3 -m http.server 8086 --bind 127.0.0.1
-# pages at http://guacoff.localhost:8086/  (root = waterfall homepage; game at /game.html)
+cd "Guac Off 2026" && python3 -m http.server 8089 --bind 0.0.0.0
+# pages at http://guac.localhost:8089/  (root = the champion page since 2026-09-26;
+# the waterfall, where the seam and tilt checks below apply, is at /waterfall/; game at /game.html)
 ```
 
 ## Drive (headless Chrome + CDP)
+
+Needs Google Chrome at the path below. The Mac mini doesn't have it (checked 2026-12-30); ask Chris before installing it.
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
